@@ -4,12 +4,25 @@
   <meta charset="utf-8" />
   <title>Vista previa firma</title>
 </head>
-<body style="margin: 24px; background: #fff;">
+<body style="margin: 24px; background: #fff; font-family: Arial, sans-serif;">
+  <p style="color: #94A3B8; font-size: 12px; margin: 0 0 10px;">OPCIÓN A · firma.html</p>
   <div id="firma"></div>
+  <p style="color: #94A3B8; font-size: 12px; margin: 40px 0 10px;">OPCIÓN B · firma-b.html</p>
+  <div id="firma-b"></div>
+  <p style="color: #94A3B8; font-size: 12px; margin: 40px 0 10px;">OPCIÓN C · firma-c.html</p>
+  <div id="firma-c"></div>
+  <p style="color: #94A3B8; font-size: 12px; margin: 40px 0 10px;">OPCIÓN D · firma-d.html</p>
+  <div id="firma-d"></div>
+  <p style="color: #94A3B8; font-size: 12px; margin: 40px 0 10px;">OPCIÓN E · firma-e.html</p>
+  <div id="firma-e"></div>
+  <p style="color: #94A3B8; font-size: 12px; margin: 40px 0 10px;">OPCIÓN F · firma-f.html</p>
+  <div id="firma-f"></div>
   <script>
-    fetch('index.html', { cache: 'no-store' })
-      .then((r) => r.text())
-      .then((html) => { document.getElementById('firma').innerHTML = html; });
+    for (const id of ['firma', 'firma-b', 'firma-c', 'firma-d', 'firma-e', 'firma-f']) {
+      fetch((id === 'firma' ? 'index' : id) + '.html', { cache: 'no-store' })
+        .then((r) => r.text())
+        .then((html) => { document.getElementById(id).innerHTML = html; });
+    }
   </script>
 </body>
 </html>
